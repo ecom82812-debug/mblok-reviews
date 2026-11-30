@@ -1,0 +1,92 @@
+<!doctype html><html lang="uk"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Пагінація — макет</title>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#111;--muted:#6b7280;--line:#e7e8ec;--blue:#469bde;--bg:#f4f5f7}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);font-family:Montserrat,Arial,sans-serif;color:var(--ink)}
+.wrap{max-width:1180px;margin:0 auto;padding:22px 14px 70px}
+h1{font-size:22px;margin:0 0 6px}.lead{color:#555;font-size:14px;line-height:1.5;margin:0 0 20px;max-width:760px}
+section.v{background:#fff;border-radius:18px;padding:18px 16px 22px;margin:0 0 20px}
+section.v>h2{font-size:18px;margin:0 0 4px}section.v>p{font-size:13px;color:#555;line-height:1.5;margin:0 0 16px;max-width:760px}
+.label{font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin:0 0 8px}
+.frames{display:grid;gap:22px}
+@media(min-width:1000px){.frames{grid-template-columns:minmax(0,1fr) 375px;align-items:start}}
+.desk-outer{overflow:hidden;border:1px solid var(--line);border-radius:14px;background:#fff}
+.desk{width:1000px;transform-origin:0 0;padding:28px 32px 36px;background:#fff}
+.phone{width:375px;max-width:100%;margin:0 auto;border:1px solid var(--line);border-radius:28px;overflow:hidden;background:#fff;padding:18px 12px 28px}
+/* card stubs */
+.row{display:grid;gap:20px;grid-template-columns:repeat(3,1fr)}.phone .row{gap:10px;grid-template-columns:repeat(2,1fr)}
+.card{border-radius:16px;box-shadow:0 8px 22px rgba(17,17,17,.1);overflow:hidden;background:#fff}
+.card .im{aspect-ratio:1/1;background:#eceef1 center/cover no-repeat}
+.card .tx{padding:12px}.card .t{height:10px;border-radius:5px;background:#e3e5e9;margin:2px 0 8px;width:85%}.card .t2{width:55%}
+.card .p{height:14px;width:45%;border-radius:6px;background:#cfd2d8;margin-top:18px}
+.seo{margin-top:56px;border-top:2px solid var(--ink);padding-top:22px}.seo i{display:block;height:16px;width:60%;background:#e3e5e9;border-radius:6px}
+.phone .seo{margin-top:40px}
+/* ===== Variant 1: page buttons ===== */
+.pg{margin:44px auto 0;display:flex;flex-direction:column;align-items:center;gap:14px}
+.phone .pg{margin-top:32px;gap:12px}
+.pg__info{font-size:13px;color:var(--muted);font-weight:500}.pg__info b{color:var(--ink);font-weight:700}
+.pg__bar{width:220px;height:4px;border-radius:4px;background:#eceef1;overflow:hidden}.pg__bar i{display:block;height:100%;width:29%;background:var(--ink);border-radius:4px}
+.pg__row{display:flex;align-items:center;gap:8px}
+.pg__n,.pg__arrow{height:46px;min-width:46px;padding:0 6px;border-radius:12px;border:0;background:#fff;box-shadow:0 0 0 1px var(--line),0 4px 12px rgba(17,17,17,.06);font:600 15px Montserrat,Arial,sans-serif;color:var(--ink);display:inline-flex;align-items:center;justify-content:center;gap:8px;cursor:pointer;transition:background .15s,color .15s,box-shadow .15s}
+.pg__n:hover,.pg__arrow:hover{box-shadow:0 0 0 1px var(--ink),0 6px 16px rgba(17,17,17,.1)}
+.pg__n.is-on{background:var(--ink);color:#fff;box-shadow:0 6px 16px rgba(17,17,17,.22)}
+.pg__arrow{padding:0 18px}.pg__arrow svg{width:18px;height:18px}
+.pg__arrow.is-off{opacity:.35;pointer-events:none;box-shadow:0 0 0 1px var(--line)}
+.pg__arrow--next{background:var(--ink);color:#fff;box-shadow:0 6px 16px rgba(17,17,17,.22)}
+.pg__arrow--next:hover{background:var(--blue);box-shadow:0 6px 16px rgba(70,155,222,.35)}
+.phone .pg__row{gap:6px;width:100%;justify-content:center}
+.phone .pg__n{height:44px;min-width:44px;font-size:15px}
+.phone .pg__arrow{padding:0;width:44px;height:44px}.phone .pg__arrow span{display:none}
+.phone .pg__bar{width:180px}
+/* ===== Variant 2: load more ===== */
+.lm{margin:44px auto 0;display:flex;flex-direction:column;align-items:center;gap:14px}
+.phone .lm{margin-top:32px}
+.lm__btn{height:56px;width:360px;max-width:100%;border:0;border-radius:14px;background:var(--ink);color:#fff;font:700 15px Montserrat,Arial,sans-serif;letter-spacing:.02em;display:inline-flex;align-items:center;justify-content:center;gap:10px;box-shadow:0 8px 20px rgba(17,17,17,.2);cursor:pointer;transition:background .15s}
+.lm__btn:hover{background:var(--blue)}.lm__btn svg{width:18px;height:18px}
+.phone .lm__btn{width:100%}
+.lm__pages{display:flex;gap:4px;align-items:center;font-size:13px;color:var(--muted)}
+.lm__pages a{min-width:32px;height:32px;border-radius:8px;display:inline-flex;align-items:center;justify-content:center;color:var(--muted);text-decoration:none;font-weight:600}
+.lm__pages a.is-on{color:var(--ink);background:#f1f2f4}
+.note{font-size:12px;color:var(--muted);margin-top:14px;line-height:1.5}
+</style></head><body><div class="wrap">
+<h1>Пагінація каталогу — макет</h1>
+<p class="lead">Два варіанти в стилі карток mBlok: великі зручні кнопки, чорний як основний колір, синій при наведенні, ті самі заокруглення й тіні, що в картках. Кожен показано на комп'ютері й телефоні, під останнім рядом товарів і перед текстом розділу. Цифри справжні для «Усіх товарів»: 173 товари, по 50 на сторінці.</p>
+
+<section class="v"><h2>Варіант 1. Кнопки сторінок</h2>
+<p>Звичні номери сторінок, але великі й помітні. Над ними підказка «Показано 1–50 з 173» і тонка смужка прогресу, щоб людина бачила, скільки ще товарів попереду. Кнопка «Далі» чорна, бо це головна дія. На телефоні стрілки без підпису, усе в один рядок.</p>
+<div class="frames">
+<div><div class="label">Комп'ютер</div><div class="desk-outer"><div class="desk">
+<div class="row"><div class="card"><div class="im"></div><div class="tx"><div class="t"></div><div class="t t2"></div><div class="p"></div></div></div><div class="card"><div class="im"></div><div class="tx"><div class="t"></div><div class="t t2"></div><div class="p"></div></div></div><div class="card"><div class="im"></div><div class="tx"><div class="t"></div><div class="t t2"></div><div class="p"></div></div></div></div>
+<nav class="pg"><div class="pg__info">Показано <b>1–50</b> з 173 товарів</div><div class="pg__bar"><i></i></div>
+<div class="pg__row"><span class="pg__arrow is-off"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M11 6l-6 6 6 6"/></svg><span>Назад</span></span><a class="pg__n is-on">1</a><a class="pg__n">2</a><a class="pg__n">3</a><a class="pg__n">4</a><a class="pg__arrow pg__arrow--next"><span>Далі</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div></nav>
+<div class="seo"><i></i></div></div></div></div>
+<div><div class="label">Телефон</div><div class="phone">
+<div class="row"><div class="card"><div class="im"></div><div class="tx"><div class="t"></div><div class="t t2"></div><div class="p"></div></div></div><div class="card"><div class="im"></div><div class="tx"><div class="t"></div><div class="t t2"></div><div class="p"></div></div></div></div>
+<nav class="pg"><div class="pg__info">Показано <b>1–50</b> з 173 товарів</div><div class="pg__bar"><i></i></div>
+<div class="pg__row"><span class="pg__arrow is-off"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M11 6l-6 6 6 6"/></svg><span>Назад</span></span><a class="pg__n is-on">1</a><a class="pg__n">2</a><a class="pg__n">3</a><a class="pg__n">4</a><a class="pg__arrow pg__arrow--next"><span>Далі</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div></nav>
+<div class="seo"><i></i></div></div></div>
+</div></section>
+
+<section class="v"><h2>Варіант 2. «Показати ще» + сторінки</h2>
+<p>Одна велика кнопка «Показати ще 50 товарів»: нові товари з'являються під уже показаними, і людина не втрачає місце на сторінці. Так зручніше на телефоні, особливо для тих, хто просто гортає. Номери сторінок лишаються дрібно під кнопкою, для тих, хто хоче перейти одразу на потрібну.</p>
+<div class="frames">
+<div><div class="label">Комп'ютер</div><div class="desk-outer"><div class="desk">
+<div class="row"><div class="card"><div class="im"></div><div class="tx"><div class="t"></div><div class="t t2"></div><div class="p"></div></div></div><div class="card"><div class="im"></div><div class="tx"><div class="t"></div><div class="t t2"></div><div class="p"></div></div></div><div class="card"><div class="im"></div><div class="tx"><div class="t"></div><div class="t t2"></div><div class="p"></div></div></div></div>
+<nav class="lm"><div class="pg__info">Ви переглянули <b>50</b> з 173 товарів</div><div class="pg__bar"><i></i></div>
+<button class="lm__btn">Показати ще 50 товарів<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M6 13l6 6 6-6"/></svg></button>
+<div class="lm__pages">Сторінка <a class="is-on">1</a><a>2</a><a>3</a><a>4</a></div></nav>
+<div class="seo"><i></i></div></div></div></div>
+<div><div class="label">Телефон</div><div class="phone">
+<div class="row"><div class="card"><div class="im"></div><div class="tx"><div class="t"></div><div class="t t2"></div><div class="p"></div></div></div><div class="card"><div class="im"></div><div class="tx"><div class="t"></div><div class="t t2"></div><div class="p"></div></div></div></div>
+<nav class="lm"><div class="pg__info">Ви переглянули <b>50</b> з 173 товарів</div><div class="pg__bar"><i></i></div>
+<button class="lm__btn">Показати ще 50 товарів<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M6 13l6 6 6-6"/></svg></button>
+<div class="lm__pages">Сторінка <a class="is-on">1</a><a>2</a><a>3</a><a>4</a></div></nav>
+<div class="seo"><i></i></div></div></div>
+</div>
+<p class="note">Варіант 2 складніший у впровадженні: треба, щоб нові товари дописувались під старими, а не замінювали їх. Перед впровадженням я перевірю, чи Tilda вміє це сама.</p></section>
+</div>
+<script>
+function fit(){document.querySelectorAll('.desk-outer').forEach(function(o){var d=o.querySelector('.desk');var s=Math.min(1,o.clientWidth/1000);d.style.transform='scale('+s+')';o.style.height=(d.offsetHeight*s)+'px'})}
+window.addEventListener('resize',fit);window.addEventListener('load',fit);fit();
+</script></body></html>
