@@ -119,3 +119,27 @@ html .mblok-badge.mblok-badge--dark:before{content:'';flex:none;width:6px;height
 html .mblok-badge.mblok-badge--dark{font-size:0!important;gap:0!important}
 html .mblok-badge.mblok-badge--dark:after{content:'ОСТАННІ ШТ.';margin-left:5px;font-size:12px;letter-spacing:.2px;line-height:1.5}
 @media (max-width:640px){html .mblok-badge.mblok-badge--dark:after{margin-left:4px;font-size:10px}}
+/* Catalog pagination in the mBlok card style (2026-11-30). Info line "Показано 1–50 з 173" + bar come from shim.js (.mb-pg). */
+html.mb-cards .t-catalog__pagination{display:flex!important;flex-wrap:wrap;justify-content:center;align-items:center;gap:8px;margin:0 0 8px!important;padding:0!important}
+html.mb-cards .t-catalog__pagination__item{box-sizing:border-box;height:46px!important;min-width:46px;width:auto!important;margin:0!important;padding:0 6px!important;border:0!important;border-radius:12px!important;background:#fff;box-shadow:0 0 0 1px #e7e8ec,0 4px 12px rgba(17,17,17,.06);font:600 15px/1 Montserrat,Arial,sans-serif!important;color:#111!important;opacity:1!important;display:inline-flex!important;align-items:center;justify-content:center;gap:8px;cursor:pointer;transition:box-shadow .15s,background-color .15s,color .15s;-webkit-tap-highlight-color:transparent}
+html.mb-cards .t-catalog__pagination__item_active{background:#111!important;color:#fff!important;box-shadow:0 6px 16px rgba(17,17,17,.22)}
+html.mb-cards .t-catalog__pagination__item_prev,html.mb-cards .t-catalog__pagination__item_next{padding:0 18px!important}
+html.mb-cards .t-catalog__pagination__item_next{background:#111!important;color:#fff!important;box-shadow:0 6px 16px rgba(17,17,17,.22)}
+html.mb-cards .t-catalog__pagination__item_prev:after{content:'Назад'}
+html.mb-cards .t-catalog__pagination__item_next:before{content:'Далі'}
+html.mb-cards .t-catalog__pagination__item svg{width:17px!important;height:17px!important;flex:none}
+html.mb-cards .t-catalog__pagination__item svg path{fill:currentColor!important}
+@media (hover:hover){
+html.mb-cards .t-catalog__pagination__item:not(.t-catalog__pagination__item_active):not(.t-catalog__pagination__item_next):hover{box-shadow:0 0 0 1px #111,0 6px 16px rgba(17,17,17,.1)}
+html.mb-cards .t-catalog__pagination__item_next:hover{background:#469bde!important;box-shadow:0 6px 16px rgba(70,155,222,.35)}}
+html.mb-cards .t-catalog__pagination__item:active{transform:scale(.96)}
+.mb-pg{display:flex;flex-direction:column;align-items:center;gap:10px;margin:44px 0 14px;font:500 13px/1.3 Montserrat,Arial,sans-serif;color:#6b7280;text-align:center}
+.mb-pg b{color:#111;font-weight:700}
+.mb-pg__bar{width:220px;max-width:60%;height:4px;border-radius:4px;background:#eceef1;overflow:hidden}
+.mb-pg__bar i{display:block;height:100%;border-radius:4px;background:#111;transition:width .3s ease}
+@media (max-width:640px){
+html.mb-cards .t-catalog__pagination{gap:6px}
+html.mb-cards .t-catalog__pagination__item{height:44px!important;min-width:44px}
+html.mb-cards .t-catalog__pagination__item_prev,html.mb-cards .t-catalog__pagination__item_next{width:44px!important;padding:0!important}
+html.mb-cards .t-catalog__pagination__item_prev:after,html.mb-cards .t-catalog__pagination__item_next:before{content:none}
+.mb-pg{margin-top:32px;gap:9px}.mb-pg__bar{width:180px}}

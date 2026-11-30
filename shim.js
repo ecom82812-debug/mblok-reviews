@@ -268,6 +268,59 @@
   (function tryMark(n) { if (!markCurrent() && n < 40) setTimeout(function () { tryMark(n + 1); }, 250); })(0);
   window.addEventListener('load', markCurrent);
 
+  /* Catalog pagination: "Показано 51–100 з 173 товарів" and a progress bar above the page buttons.
+     The total comes from Tilda's own product list answer (getproductslist), so it follows filters too. */
+  var pgTotals = {};
+  var pgNote = function (url, text) {
+    try {
+      if (!/getproductslist/.test(url || '')) return;
+      var rec = (/[?&]recid=(\d+)/.exec(url) || [])[1], size = +((/[?&]size=(\d+)/.exec(url) || [])[1] || 0);
+      var j = JSON.parse(text);
+      if (rec && j && typeof j.total === 'number') { pgTotals[rec] = { total: j.total, size: size }; setTimeout(pgPaint, 0); }
+    } catch (e) {}
+  };
+  try {
+    var xOpen = XMLHttpRequest.prototype.open;
+    XMLHttpRequest.prototype.open = function (m, url) {
+      var x = this;
+      if (/getproductslist/.test(url || '')) x.addEventListener('load', function () { pgNote(url, x.responseText); });
+      return xOpen.apply(this, arguments);
+    };
+    if (window.fetch) {
+      var oFetch = window.fetch;
+      window.fetch = function (input) {
+        var url = typeof input === 'string' ? input : (input && input.url) || '';
+        var pr = oFetch.apply(this, arguments);
+        if (/getproductslist/.test(url)) pr.then(function (r) { r.clone().text().then(function (t) { pgNote(url, t); }); }).catch(function () {});
+        return pr;
+      };
+    }
+  } catch (e) {}
+  var pgPaint = function () {
+    [].forEach.call(document.querySelectorAll('.t-catalog__pagination'), function (p) {
+      var pages = +p.getAttribute('data-total-pages') || 0, act = +p.getAttribute('data-active-page') || 1;
+      var info = p.previousElementSibling && p.previousElementSibling.classList.contains('mb-pg') ? p.previousElementSibling : null;
+      var shown = pages > 1 && p.offsetParent !== null;
+      if (!shown) { if (info) info.style.display = 'none'; return; }
+      if (!info) { info = document.createElement('div'); info.className = 'mb-pg'; p.parentNode.insertBefore(info, p); }
+      var rec = ((p.closest('.r') || {}).id || '').replace('rec', '');
+      var t = pgTotals[rec], text;
+      if (t && t.size) {
+        var from = (act - 1) * t.size + 1, to = Math.min(act * t.size, t.total);
+        text = 'Показано <b>' + from + '–' + to + '</b> з ' + t.total + ' товарів';
+      } else {
+        text = 'Сторінка <b>' + act + '</b> з ' + pages;
+      }
+      var w = Math.round(act / pages * 100) + '%';
+      if (info.getAttribute('data-k') !== text + w) {
+        info.setAttribute('data-k', text + w);
+        info.innerHTML = '<div>' + text + '</div><div class="mb-pg__bar"><i style="width:' + w + '"></i></div>';
+      }
+      info.style.display = '';
+    });
+  };
+  new MutationObserver(function () { pgPaint(); }).observe(document.documentElement, { childList: true, subtree: true, attributes: true, attributeFilter: ['data-active-page', 'data-total-pages'] });
+
   /* Header menu from the home page (there it sits in the page head) on all other pages. */
   if (location.pathname !== '/') {
     var menuCss = document.createElement('link');
@@ -297,7 +350,7 @@
       document.documentElement.classList.add('mb-cards-home');
       var cardCss = document.createElement('link');
       cardCss.rel = 'stylesheet';
-      cardCss.href = BASE + 'cards.css?v=24';
+      cardCss.href = BASE + 'cards.css?v=25';
       nativeAppend.call(document.head, cardCss);
       /* Size without spaces, so long sizes stay on one line. */
       var tightSizes = function () {
