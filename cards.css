@@ -143,3 +143,16 @@ html.mb-cards .t-catalog__pagination__item{height:44px!important;min-width:44px}
 html.mb-cards .t-catalog__pagination__item_prev,html.mb-cards .t-catalog__pagination__item_next{width:44px!important;padding:0!important}
 html.mb-cards .t-catalog__pagination__item_prev:after,html.mb-cards .t-catalog__pagination__item_next:before{content:none}
 .mb-pg{margin-top:32px;gap:9px}.mb-pg__bar{width:180px}}
+/* Sold out (stock 0 in Tilda): grey card, label on the photo, no cart button */
+.js-product[data-product-inv="0"]{box-shadow:0 0 0 1px #e5e6ea!important}
+.js-product[data-product-inv="0"] .t-catalog__card__imgwrapper,.js-product[data-product-inv="0"] .t-store__card__imgwrapper{position:relative;overflow:hidden}
+.js-product[data-product-inv="0"] .t-bgimg,.js-product[data-product-inv="0"] .t-store__card__bgimg,.js-product[data-product-inv="0"] .t-catalog__card__bgimg{filter:grayscale(1)}
+.js-product[data-product-inv="0"] .t-catalog__card__imgwrapper:before,.js-product[data-product-inv="0"] .t-store__card__imgwrapper:before{content:"";position:absolute;inset:0;z-index:4;background:rgba(255,255,255,.45);pointer-events:none}
+.js-product[data-product-inv="0"] .t-catalog__card__imgwrapper:after,.js-product[data-product-inv="0"] .t-store__card__imgwrapper:after{content:"Немає в наявності";position:absolute;left:50%;top:50%;z-index:5;transform:translate(-50%,-50%);background:#111;color:#fff;font:700 12px/1 Montserrat,Arial,sans-serif;letter-spacing:.04em;text-transform:uppercase;padding:8px 14px;border-radius:999px;white-space:nowrap;pointer-events:none}
+.js-product[data-product-inv="0"] .t-catalog__card__mark-wrapper,.js-product[data-product-inv="0"] .t-store__card__mark-wrapper,.js-product[data-product-inv="0"] .mblok-badge{display:none!important}
+.js-product[data-product-inv="0"] .js-product-name{color:#8a8a8e!important}
+.js-product[data-product-inv="0"] .t-catalog__card__price_old,.js-product[data-product-inv="0"] .t-store__card__price_old{display:none!important}
+.js-product[data-product-inv="0"] .t-catalog__card__price,.js-product[data-product-inv="0"] .t-store__card__price,.js-product[data-product-inv="0"] .t-catalog__card__price *,.js-product[data-product-inv="0"] .t-store__card__price *{color:#a3a3a8!important}
+.js-product[data-product-inv="0"] .js-catalog-price-wrapper:before,.js-product[data-product-inv="0"] .t-store__card__price-wrapper:before{content:"Немає в наявності";display:block;flex-basis:100%;width:100%;order:-1;font:600 12px/1.3 Montserrat,Arial,sans-serif;color:#6b7280;margin-bottom:3px}
+.js-product[data-product-inv="0"] .t-catalog__card__btns-wrapper,.js-product[data-product-inv="0"] .t-store__card__btns-wrapper{display:none!important}
+@media(max-width:640px){.js-product[data-product-inv="0"] .t-catalog__card__imgwrapper:after,.js-product[data-product-inv="0"] .t-store__card__imgwrapper:after{font-size:10px;padding:6px 10px}}
